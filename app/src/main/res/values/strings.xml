@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">LangChat</string>
+
+    <!-- Navigation -->
+    <string name="nav_interpret">Interpret</string>
+    <string name="nav_mesh">Mesh</string>
+    <string name="nav_models">Models</string>
+    <string name="nav_prompts">Prompts</string>
+
+    <!-- Interpret Screen -->
+    <string name="interpret_title">LangChat</string>
+    <string name="interpret_subtitle">ON-DEVICE LITERT INTERPRETER</string>
+    <string name="stage_heard">01 HEARD</string>
+    <string name="stage_meaning">02 MEANING</string>
+    <string name="stage_replies">03 REPLIES</string>
+    <string name="action_listen">LISTEN</string>
+    <string name="action_stop_listening">STOP</string>
+    <string name="action_process_text">RUN PIPELINE</string>
+    <string name="action_clear">CLEAR</string>
+    <string name="action_raw_toggle">RAW</string>
+    <string name="action_parsed_toggle">PARSED</string>
+    <string name="badge_raw_output">RAW OUTPUT</string>
+    <string name="cd_mic_button">Start or stop listening for speech</string>
+    <string name="cd_speak_reply">Speak reply aloud</string>
+    <string name="cd_stop_speaking">Stop speaking reply</string>
+    <string name="cd_toggle_theme">Toggle light or dark theme</string>
+    <string name="cd_language_selector">Select spoken language</string>
+    <string name="empty_interpret_title">Ready to listen locally</string>
+    <string name="empty_interpret_body">Tap Listen to capture speech on-device. Stage 1 supports Android Speech, Sherpa-ONNX (Whisper, Moonshine, SenseVoice), or LiteRT Audio. Connect Wi-Fi worker phones to run Stage 2 and Stage 3 in parallel with live token streaming.</string>
+
+    <!-- Mesh Screen -->
+    <string name="mesh_title">Wi-Fi Cluster</string>
+    <string name="mesh_subtitle">DISTRIBUTED 3-PHONE PIPELINE</string>
+    <string name="mesh_role_label">DEVICE ROLE</string>
+    <string name="mesh_worker_start">START WORKER NODE</string>
+    <string name="mesh_worker_stop">STOP WORKER NODE</string>
+    <string name="mesh_add_manual">ADD MANUAL IP</string>
+    <string name="mesh_refresh_peers">SCAN LAN</string>
+    <string name="worker_notif_channel_name">LangChat Worker Node</string>
+    <string name="worker_notif_title">LangChat Worker Active</string>
+
+    <!-- Models Screen -->
+    <string name="models_title">Models &amp; Engines</string>
+    <string name="models_subtitle">SHERPA-ONNX · LITERT-LM · LATENCY</string>
+    <string name="action_open_catalog">CURATED MODEL CATALOG</string>
+    <string name="action_import_file">IMPORT FILE</string>
+    <string name="action_download_url">PASTE URL</string>
+    <string name="action_load_model">LOAD</string>
+    <string name="action_unload_model">UNLOAD</string>
+    <string name="action_remove_model">REMOVE</string>
+    <string name="action_cancel_download">CANCEL</string>
+
+    <!-- Prompts Screen -->
+    <string name="prompts_title">Prompt Studio</string>
+    <string name="prompts_subtitle">CUSTOM TEMPLATES &amp; OUTPUT MODE</string>
+    <string name="action_reset_default">RESET DEFAULT</string>
+    <string name="action_apply_mode_defaults">APPLY MODE DEFAULTS</string>
+
+    <!-- Custom English Reply & Chat History -->
+    <string name="stage_my_reply">04 MY REPLY</string>
+    <string name="stage_context_recommend">05 CONTEXT REPLY</string>
+    <string name="action_romanize_reply">ROMANIZE REPLY</string>
+    <string name="action_send_last_n">SEND LAST %1$d → RECOMMEND REPLY</string>
+    <string name="cd_dictate_english">Dictate your reply in English</string>
+    <string name="cd_stop_dictation">Stop English dictation</string>
+    <string name="cd_open_history">Open saved chat history and context dispatch</string>
+    <string name="cd_save_to_history">Save message to chat history</string>
+    <string name="cd_delete_history_item">Delete message from chat history</string>
+</resources>

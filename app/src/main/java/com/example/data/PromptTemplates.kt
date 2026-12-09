@@ -1,0 +1,307 @@
+package com.example.data
+
+object PromptTemplates {
+
+    const val VAR_DETECTED_LANG = "{{DETECTED_LANG}}"
+    const val VAR_RAW_TRANSCRIPT = "{{RAW_TRANSCRIPT}}"
+    const val VAR_NATIVE_TEXT = "{{NATIVE_TEXT}}"
+    const val VAR_ENGLISH_TRANSLATION = "{{ENGLISH_TRANSLATION}}"
+    const val VAR_TARGET_LANG = "{{TARGET_LANG}}"
+    const val VAR_USER_ENGLISH_REPLY = "{{USER_ENGLISH_REPLY}}"
+    const val VAR_CHAT_HISTORY = "{{CHAT_HISTORY}}"
+
+    // --- PIPE-DELIMITED FAST TEMPLATES (DEFAULT — ~60% FEWER DECODE TOKENS) ---
+
+    val DEFAULT_TRANSCRIBE_PIPE: String = """
+Transcribe the spoken audio exactly in its original script.
+Output ONLY one line in format: Language|NativeScript
+No numbering, no intro, no quotes, no markdown.
+    """.trimIndent()
+
+    val DEFAULT_TRANSLATE_PIPE: String = """
+Translate and phonetically romanize this spoken text.
+Language hint: {{DETECTED_LANG}}
+Text: {{RAW_TRANSCRIPT}}
+Output ONLY one line in format: Language|Romanized|English
+No labels, no intro, no quotes, no markdown.
+    """.trimIndent()
+
+    val DEFAULT_REPLIES_PIPE: String = """
+Someone just spoke in {{DETECTED_LANG}}: "{{RAW_TRANSCRIPT}}"
+Write 3 short, natural spoken replies in {{DETECTED_LANG}} (line 1 Friendly, line 2 Neutral, line 3 Polite).
+Output ONLY 3 lines in format: Romanized|NativeScript|English
+No numbering, no intro, no quotes, no markdown.
+    """.trimIndent()
+
+    val DEFAULT_CUSTOM_REPLY_PIPE: String = """
+Translate this English reply into natural spoken {{TARGET_LANG}} and provide easy-to-pronounce English phonetic romanization.
+English reply: "{{USER_ENGLISH_REPLY}}"
+Output ONLY one line in format: Romanized|NativeScript
+No labels, no intro, no quotes, no markdown.
+    """.trimIndent()
+
+    val DEFAULT_CONTEXT_RECOMMEND_PIPE: String = """
+Recent conversation context:
+{{CHAT_HISTORY}}
+
+Based on the conversation above, recommend 3 short, natural spoken next replies for "You" in {{TARGET_LANG}} (line 1 Friendly, line 2 Direct/Helpful, line 3 Polite follow-up).
+Output ONLY 3 lines in format: Romanized|NativeScript|English
+No numbering, no intro, no quotes, no markdown.
+    """.trimIndent()
+
+    // --- JSON + RAW FALLBACK TEMPLATES ---
+
+    val DEFAULT_TRANSCRIBE_JSON: String = """
+Listen to the spoken audio carefully.
+Transcribe exactly what was said in its original language and script, and identify the language name and BCP-47 tag.
+Respond ONLY with valid JSON:
+{
+  "detected_language": "Language Name",
+  "language_tag": "xx-XX",
+  "native_text": "exact transcript in native script"
+}
+    """.trimIndent()
+
+    val DEFAULT_TRANSLATE_JSON: String = """
+You are a precise translator and phonetic romanizer.
+Spoken language hint: {{DETECTED_LANG}}
+Transcript: "{{RAW_TRANSCRIPT}}"
+
+Task:
+1. Identify the actual language and BCP-47 tag (e.g. hi-IN, ja-JP, ar-SA, ko-KR, zh-CN, es-ES).
+2. Keep the original script in "native_text".
+3. If the text uses a non-Latin script, convert it into natural, easy-to-pronounce English phonetic Romanization in "romanized_text". If already Latin script, copy it cleanly.
+4. Translate accurately into natural English in "english_translation".
+
+Respond ONLY with valid JSON:
+{
+  "detected_language": "string",
+  "language_tag": "string",
+  "native_text": "string",
+  "romanized_text": "string",
+  "english_translation": "string"
+}
+    """.trimIndent()
+
+    val DEFAULT_REPLIES_JSON: String = """
+Someone just spoke to the user in {{DETECTED_LANG}}:
+Original: "{{RAW_TRANSCRIPT}}"
+
+Generate 3 short, natural spoken replies in {{DETECTED_LANG}}:
+1. Friendly / Positive
+2. Neutral / Clarifying
+3. Polite alternative / Decline
+
+For each reply provide:
+- "tone": short label ("Friendly", "Neutral", or "Polite")
+- "romanized": how to pronounce it aloud using English letters
+- "native": the reply in {{DETECTED_LANG}} native script
+- "english": the English meaning
+
+Respond ONLY with valid JSON:
+{
+  "replies": [
+    {"tone": "Friendly", "romanized": "...", "native": "...", "english": "..."},
+    {"tone": "Neutral", "romanized": "...", "native": "...", "english": "..."},
+    {"tone": "Polite", "romanized": "...", "native": "...", "english": "..."}
+  ]
+}
+    """.trimIndent()
+
+    val DEFAULT_CUSTOM_REPLY_JSON: String = """
+Translate the user's English reply into natural spoken {{TARGET_LANG}} and provide an easy-to-pronounce English phonetic romanization.
+English reply: "{{USER_ENGLISH_REPLY}}"
+
+Respond ONLY with valid JSON:
+{
+  "romanized": "how to pronounce it aloud using English letters",
+  "native": "reply in {{TARGET_LANG}} native script"
+}
+    """.trimIndent()
+
+    val DEFAULT_CONTEXT_RECOMMEND_JSON: String = """
+Recent conversation context:
+{{CHAT_HISTORY}}
+
+Based on this conversation, recommend 3 short, natural spoken next replies for "You" in {{TARGET_LANG}}.
+Respond ONLY with valid JSON:
+{
+  "replies": [
+    {"tone": "Friendly", "romanized": "...", "native": "...", "english": "..."},
+    {"tone": "Direct", "romanized": "...", "native": "...", "english": "..."},
+    {"tone": "Polite", "romanized": "...", "native": "...", "english": "..."}
+  ]
+}
+    """.trimIndent()
+
+    // --- FREEFORM PLAIN TEXT TEMPLATES ---
+
+    val DEFAULT_TRANSCRIBE_FREEFORM: String = """
+Listen to the spoken audio carefully and transcribe exactly what was said in its original script.
+If possible, prefix with the language name in brackets, e.g. [Japanese] こんにちは.
+    """.trimIndent()
+
+    val DEFAULT_TRANSLATE_FREEFORM: String = """
+You are a precise translator and phonetic romanizer.
+Spoken language hint: {{DETECTED_LANG}}
+Transcript: "{{RAW_TRANSCRIPT}}"
+
+Reply concisely with:
+- Language
+- Romanized pronunciation (in English letters if non-Latin script)
+- Natural English translation
+    """.trimIndent()
+
+    val DEFAULT_REPLIES_FREEFORM: String = """
+Someone just spoke to the user in {{DETECTED_LANG}}:
+Original: "{{RAW_TRANSCRIPT}}"
+
+Give 3 short, natural spoken replies in {{DETECTED_LANG}} (1. Friendly, 2. Neutral, 3. Polite).
+For each reply, show the phonetic English romanization, the native script, and the English meaning.
+    """.trimIndent()
+
+    val DEFAULT_CUSTOM_REPLY_FREEFORM: String = """
+Translate this English reply into natural spoken {{TARGET_LANG}}:
+"{{USER_ENGLISH_REPLY}}"
+
+Show the easy-to-pronounce English phonetic romanization first, followed by the native script.
+    """.trimIndent()
+
+    val DEFAULT_CONTEXT_RECOMMEND_FREEFORM: String = """
+Recent conversation context:
+{{CHAT_HISTORY}}
+
+Recommend 3 short, natural spoken next replies for "You" in {{TARGET_LANG}}.
+For each reply, include phonetic English romanization, native script, and English meaning.
+    """.trimIndent()
+
+    fun defaultsFor(mode: OutputFormatMode): PromptConfig = when (mode) {
+        OutputFormatMode.PIPE_DELIMITED -> PromptConfig(
+            outputFormatMode = mode,
+            transcribeAudioPrompt = DEFAULT_TRANSCRIBE_PIPE,
+            translatePrompt = DEFAULT_TRANSLATE_PIPE,
+            repliesPrompt = DEFAULT_REPLIES_PIPE,
+            customReplyPrompt = DEFAULT_CUSTOM_REPLY_PIPE,
+            contextRecommendPrompt = DEFAULT_CONTEXT_RECOMMEND_PIPE
+        )
+        OutputFormatMode.JSON_WITH_RAW_FALLBACK -> PromptConfig(
+            outputFormatMode = mode,
+            transcribeAudioPrompt = DEFAULT_TRANSCRIBE_JSON,
+            translatePrompt = DEFAULT_TRANSLATE_JSON,
+            repliesPrompt = DEFAULT_REPLIES_JSON,
+            customReplyPrompt = DEFAULT_CUSTOM_REPLY_JSON,
+            contextRecommendPrompt = DEFAULT_CONTEXT_RECOMMEND_JSON
+        )
+        OutputFormatMode.FREEFORM_TEXT -> PromptConfig(
+            outputFormatMode = mode,
+            transcribeAudioPrompt = DEFAULT_TRANSCRIBE_FREEFORM,
+            translatePrompt = DEFAULT_TRANSLATE_FREEFORM,
+            repliesPrompt = DEFAULT_REPLIES_FREEFORM,
+            customReplyPrompt = DEFAULT_CUSTOM_REPLY_FREEFORM,
+            contextRecommendPrompt = DEFAULT_CONTEXT_RECOMMEND_FREEFORM
+        )
+    }
+
+    fun formatChatHistory(messages: List<ChatMessage>): String {
+        if (messages.isEmpty()) return ""
+        return messages.joinToString("\n") { msg ->
+            val role = msg.speaker.label
+            val parts = buildList {
+                if (msg.englishText.isNotBlank()) add(msg.englishText.trim())
+                if (msg.romanizedText.isNotBlank() && !msg.romanizedText.equals(msg.englishText, ignoreCase = true)) {
+                    add("romanized: ${msg.romanizedText.trim()}")
+                } else if (msg.nativeText.isNotBlank() && !msg.nativeText.equals(msg.englishText, ignoreCase = true)) {
+                    add(msg.nativeText.trim())
+                }
+            }
+            val body = parts.joinToString(" · ").ifBlank { msg.nativeText.ifBlank { msg.romanizedText } }
+            "$role (${msg.languageName}): $body"
+        }
+    }
+
+    fun renderTranslatePrompt(
+        template: String,
+        detectedLanguage: String,
+        rawTranscript: String,
+        mode: OutputFormatMode = OutputFormatMode.PIPE_DELIMITED
+    ): String {
+        val base = template.ifBlank { defaultsFor(mode).translatePrompt }
+        return base
+            .replace(VAR_DETECTED_LANG, detectedLanguage.ifBlank { "Auto" })
+            .replace(VAR_RAW_TRANSCRIPT, rawTranscript)
+            .replace(VAR_NATIVE_TEXT, rawTranscript)
+    }
+
+    fun renderRepliesPrompt(
+        template: String,
+        detectedLanguage: String,
+        nativeText: String,
+        englishTranslation: String,
+        rawTranscript: String,
+        chatHistoryBlock: String = "",
+        mode: OutputFormatMode = OutputFormatMode.PIPE_DELIMITED
+    ): String {
+        val base = template.ifBlank { defaultsFor(mode).repliesPrompt }
+        val langLabel = if (detectedLanguage.isBlank() || detectedLanguage.equals("Auto Detect", ignoreCase = true)) {
+            "the speaker's language"
+        } else {
+            detectedLanguage
+        }
+        val rendered = base
+            .replace(VAR_DETECTED_LANG, langLabel)
+            .replace(VAR_NATIVE_TEXT, nativeText.ifBlank { rawTranscript })
+            .replace(VAR_ENGLISH_TRANSLATION, englishTranslation.ifBlank { rawTranscript })
+            .replace(VAR_RAW_TRANSCRIPT, rawTranscript)
+            .replace(VAR_CHAT_HISTORY, chatHistoryBlock)
+
+        return if (chatHistoryBlock.isNotBlank() && !base.contains(VAR_CHAT_HISTORY)) {
+            "Recent conversation context:\n$chatHistoryBlock\n\n$rendered"
+        } else {
+            rendered
+        }
+    }
+
+    fun renderCustomReplyPrompt(
+        template: String,
+        targetLanguage: String,
+        userEnglishReply: String,
+        chatHistoryBlock: String = "",
+        mode: OutputFormatMode = OutputFormatMode.PIPE_DELIMITED
+    ): String {
+        val base = template.ifBlank { defaultsFor(mode).customReplyPrompt }
+        val langLabel = targetLanguage.ifBlank { "Hindi" }
+        val rendered = base
+            .replace(VAR_TARGET_LANG, langLabel)
+            .replace(VAR_USER_ENGLISH_REPLY, userEnglishReply.trim())
+            .replace(VAR_CHAT_HISTORY, chatHistoryBlock)
+
+        return if (chatHistoryBlock.isNotBlank() && !base.contains(VAR_CHAT_HISTORY)) {
+            "Conversation context (for tone):\n$chatHistoryBlock\n\n$rendered"
+        } else {
+            rendered
+        }
+    }
+
+    fun renderContextRecommendPrompt(
+        template: String,
+        targetLanguage: String,
+        chatHistoryBlock: String,
+        mode: OutputFormatMode = OutputFormatMode.PIPE_DELIMITED
+    ): String {
+        val base = template.ifBlank { defaultsFor(mode).contextRecommendPrompt }
+        val langLabel = if (targetLanguage.isBlank() || targetLanguage.equals("Auto Detect", ignoreCase = true)) {
+            "the conversation's non-English language"
+        } else {
+            targetLanguage
+        }
+        val safeHistory = chatHistoryBlock.ifBlank { "(No prior turns recorded)" }
+        val rendered = base
+            .replace(VAR_TARGET_LANG, langLabel)
+            .replace(VAR_CHAT_HISTORY, safeHistory)
+        return if (!base.contains(VAR_CHAT_HISTORY)) {
+            "Recent conversation context:\n$safeHistory\n\n$rendered"
+        } else {
+            rendered
+        }
+    }
+}

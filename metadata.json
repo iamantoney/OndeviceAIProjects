@@ -1,0 +1,8 @@
+{
+  "name": "LangChat",
+  "description": "On-device LiteRT-LM multilingual speech translator, romanizer, and 3-phone Wi-Fi compute cluster.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
